@@ -82,7 +82,13 @@ function searchPassengers(query) {
     return byDigits ? [byDigits] : [];
   }
 
-  return passengers.filter((passenger) => passenger.name.toLowerCase().includes(search));
+  const name = normalizeName(search);
+  return name ? passengers.filter((passenger) => normalizeName(passenger.name).includes(name)) : [];
+}
+
+// Entrada: nome ou trecho de nome. Saída: texto em minúsculas e sem acentos.
+function normalizeName(name) {
+  return name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 }
 
 module.exports = { checkInPassenger, callNextPassenger, getBoardingLine, searchPassengers };

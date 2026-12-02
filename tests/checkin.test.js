@@ -18,6 +18,7 @@ function assert(condition, message) {
 }
 
 assert(searchPassengers('ricardo')[0]?.id === 'P006', 'A busca deve aceitar parte do nome.');
+assert(searchPassengers('Joao')[0]?.id === 'P004', 'A busca deve aceitar nomes digitados sem acento.');
 assert(searchPassengers('111.222.333-07')[0]?.id === 'P007', 'A busca deve aceitar documento formatado.');
 assert(searchPassengers('11122233307')[0]?.id === 'P007', 'A busca deve aceitar documento sem pontuação.');
 assert(searchPassengers('  ').length === 0, 'A busca vazia deve devolver uma lista vazia.');
