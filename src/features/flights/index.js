@@ -1,5 +1,18 @@
 // Funcionalidade 2 — Painel de voos — F2
 
+const { isFlightOpen } = require('../../helpers/flights');
+
+// Transições de status permitidas para cada status atual.
+// Ordem: on_time → delayed (opcional) → boarding → departed.
+// cancelled é permitido a partir de qualquer status aberto (antes de departed).
+const ALLOWED_TRANSITIONS = {
+  on_time: ['delayed', 'boarding', 'cancelled'],
+  delayed: ['boarding', 'cancelled'],
+  boarding: ['departed', 'cancelled'],
+  departed: [],
+  cancelled: [],
+};
+
 // buildFlightMap(flights) → Map (code → flight)
 // Entrada: flights (array de voos do mockData)
 // Saída: Map onde a chave é flight.code e o valor é o objeto voo. Complexidade O(n).
@@ -18,4 +31,27 @@ function getFlight(flightMap, code) {
   return flightMap.get(code) || null;
 }
 
-module.exports = { buildFlightMap, getFlight };
+// updateFlightStatus(flightMap, code, newStatus) → { ok, message }
+// Entrada: flightMap (Map code → voo), code (string), newStatus (string)
+// Saída: { ok: true, message } se a transição foi aplicada, ou { ok: false, message } se o voo
+// não existe, já é final (departed/cancelled) ou a transição não é permitida.
+function updateFlightStatus(flightMap, code, newStatus) {
+  const flight = getFlight(flightMap, code);
+  if (!flight) {
+    return { ok: false, message: 'Voo não encontrado' };
+  }
+
+  if (!isFlightOpen(flight)) {
+    return { ok: false, message: 'Voo ' + code + ' já partiu ou foi cancelado e não pode mudar de status' };
+  }
+
+  const allowed = ALLOWED_TRANSITIONS[flight.status] || [];
+  if (!allowed.includes(newStatus)) {
+    return { ok: false, message: 'Transição não permitida: ' + flight.status + ' → ' + newStatus };
+  }
+
+  flight.status = newStatus;
+  return { ok: true, message: 'Voo ' + code + ' atualizado para ' + newStatus };
+}
+
+module.exports = { buildFlightMap, getFlight, updateFlightStatus };
