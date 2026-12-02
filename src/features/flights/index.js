@@ -77,4 +77,42 @@ function listFlights(flightMap, options) {
   return result;
 }
 
-module.exports = { buildFlightMap, getFlight, updateFlightStatus, listFlights };
+// Número máximo de trechos (voos) permitidos em uma rota.
+const MAX_LEGS = 3;
+
+// findRoutes(origin, destination, flights, path, visited) → array de rotas (cada rota é um array de voos)
+// Entrada: origin (string, cidade atual), destination (string), flights (array de voos), path (array
+// de voos já usados na rota, padrão []), visited (Set de cidades já percorridas, padrão new Set())
+// Saída: array com todas as rotas possíveis de origin até destination, cada rota sendo o array de
+// voos (objetos do mock) usados. Ignora voos não abertos (isFlightOpen), sem repetir cidade e com
+// no máximo MAX_LEGS trechos. Recursiva — complexidade O(ramos explorados).
+function findRoutes(origin, destination, flights, path = [], visited = new Set()) {
+  // Caso base: chegou ao destino — essa rota está completa.
+  if (origin === destination) {
+    return [path];
+  }
+
+  // Caso base: já usou o máximo de trechos e não chegou ao destino — essa rota não serve.
+  const legsUsed = path.length;
+  if (legsUsed >= MAX_LEGS) {
+    return [];
+  }
+
+  const currentVisited = new Set(visited);
+  currentVisited.add(origin);
+
+  let routes = [];
+  for (const flight of flights) {
+    if (!isFlightOpen(flight)) continue;
+    if (flight.origin !== origin) continue;
+    if (currentVisited.has(flight.destination)) continue;
+
+    const nextPath = path.concat([flight]);
+    const subRoutes = findRoutes(flight.destination, destination, flights, nextPath, currentVisited);
+    routes = routes.concat(subRoutes);
+  }
+
+  return routes;
+}
+
+module.exports = { buildFlightMap, getFlight, updateFlightStatus, listFlights, findRoutes };
