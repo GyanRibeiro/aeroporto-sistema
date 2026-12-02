@@ -54,4 +54,27 @@ function updateFlightStatus(flightMap, code, newStatus) {
   return { ok: true, message: 'Voo ' + code + ' atualizado para ' + newStatus };
 }
 
-module.exports = { buildFlightMap, getFlight, updateFlightStatus };
+// listFlights(flightMap, { status, sortBy }) → array de voos
+// Entrada: flightMap (Map code → voo), options.status (string, opcional — filtra por esse status),
+// options.sortBy ('asc' ou 'desc', opcional, padrão 'asc' — ordena por departureTime)
+// Saída: array de voos filtrado e ordenado por horário de partida. Complexidade O(n log n).
+function listFlights(flightMap, options) {
+  const status = options && options.status;
+  const sortBy = (options && options.sortBy) || 'asc';
+
+  let result = Array.from(flightMap.values());
+  if (status) {
+    result = result.filter(function (flight) { return flight.status === status; });
+  }
+
+  result.sort(function (a, b) {
+    if (sortBy === 'desc') {
+      return b.departureTime.localeCompare(a.departureTime);
+    }
+    return a.departureTime.localeCompare(b.departureTime);
+  });
+
+  return result;
+}
+
+module.exports = { buildFlightMap, getFlight, updateFlightStatus, listFlights };
