@@ -1,0 +1,53 @@
+/* Pill (DESIGN.md 3.4). */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--pill-height);
+  padding: 0 var(--space-5);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border-width-strong) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--transition-base);
+}
+
+.pill:hover:not(:disabled) {
+  color: var(--color-navy-700);
+  background: var(--color-navy-100);
+  border-color: var(--color-navy-700);
+  transform: var(--hover-lift);
+}
+
+.pill:active:not(:disabled) {
+  transform: none;
+}
+
+.pill:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+.pill:disabled {
+  opacity: var(--disabled-opacity);
+  cursor: not-allowed;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.pill.pill--selected {
+  color: var(--color-navy-700);
+  background: var(--color-navy-100);
+  border-color: var(--color-navy-700);
+}
+
+.pill__icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}

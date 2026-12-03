@@ -1,0 +1,28 @@
+/* Layout da aba Bagagens: despacho (5 colunas) e porão (7 colunas) lado a lado;
+   abaixo deles, o banner promocional ocupando a largura toda. */
+.baggage-page__layout {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  align-items: start;
+  gap: var(--grid-gap);
+}
+
+.baggage-page__layout > .baggage-form {
+  grid-column: 1 / span 5;
+}
+
+.baggage-page__layout > .baggage-hold {
+  grid-column: 6 / -1;
+}
+
+.baggage-page__layout > .baggage-page__promo {
+  grid-column: 1 / -1;
+}
+
+/* Tablet e mobile: uma coluna, na ordem despacho → porão → promoção */
+@media (max-width: 1023px) {
+  .baggage-page__layout > .baggage-form,
+  .baggage-page__layout > .baggage-hold {
+    grid-column: 1 / -1;
+  }
+}

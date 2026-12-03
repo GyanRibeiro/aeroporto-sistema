@@ -1,0 +1,32 @@
+/* Layout do Painel de voos: busca (7 colunas) + promoção (5 colunas) sobre o hero. */
+.flights-page__top {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.flights-page__search {
+  grid-column: span 7;
+}
+
+.flights-page__promo {
+  grid-column: span 5;
+}
+
+/* Tablet e mobile: uma coluna. No mobile, a promoção (decorativa) vai para o fim da página. */
+@media (max-width: 1023px) {
+  .flights-page__search,
+  .flights-page__promo {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 767px) {
+  .flights-page__top {
+    display: contents;
+  }
+
+  .flights-page__promo {
+    order: 1;
+  }
+}

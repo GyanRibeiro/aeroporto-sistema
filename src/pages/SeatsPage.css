@@ -1,0 +1,25 @@
+/* Layout da aba Assentos: mapa (7 colunas) + painel lateral (5 colunas); empilha abaixo de 1024px. */
+.seats-page__layout {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  align-items: start;
+  gap: var(--grid-gap);
+}
+
+.seats-page__layout > .fuselage {
+  grid-column: span 7;
+}
+
+.seats-page__layout > .seat-panel {
+  position: sticky;
+  top: var(--space-5);
+  grid-column: span 5;
+}
+
+@media (max-width: 1023px) {
+  .seats-page__layout > .fuselage,
+  .seats-page__layout > .seat-panel {
+    position: static;
+    grid-column: 1 / -1;
+  }
+}

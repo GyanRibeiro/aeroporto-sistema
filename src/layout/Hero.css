@@ -1,0 +1,106 @@
+/* Hero (DESIGN.md 4). */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--color-white);
+  background: var(--color-navy-900);
+}
+
+.hero--photo {
+  min-height: var(--hero-height);
+}
+
+.hero--band {
+  min-height: var(--hero-band-height);
+}
+
+.hero--overlap {
+  padding-bottom: var(--hero-overlap);
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Camada navy para garantir contraste do texto branco sobre a foto */
+.hero--photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--hero-overlay);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+}
+
+.hero__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-display);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+}
+
+.hero--band .hero__title {
+  font-size: var(--font-size-h1);
+  line-height: var(--line-height-h1);
+}
+
+/* O DESIGN.md pede branco a 85%, mas sobre as partes claras das fotos isso fica abaixo
+   de 4,5:1 (texto de 16px). Branco 100% passa em todos os pontos medidos (mín. 5,2:1). */
+.hero__subtitle {
+  margin: 0;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-white);
+}
+
+/* Hero dividido (Check-in) */
+.hero--split {
+  min-height: var(--hero-split-height);
+}
+
+@media (min-width: 768px) {
+  .hero--split .hero__image {
+    left: var(--hero-split-photo-start);
+    width: calc(100% - var(--hero-split-photo-start));
+  }
+
+  .hero--split::after {
+    background: var(--hero-split-overlay);
+  }
+
+  /* O texto fica só na parte navy (do início do container até onde a foto começa) */
+  .hero--split .hero__content > * {
+    max-width: calc(min(100vw, var(--container-max)) * var(--hero-split-ratio) - var(--container-padding) - var(--space-5));
+  }
+}
+
+@media (max-width: 767px) {
+  /* Foto na largura toda e título embaixo, para não cobrir os rostos */
+  .hero--split {
+    align-items: flex-end;
+  }
+
+  .hero--split::after {
+    background: var(--hero-split-overlay-mobile);
+  }
+
+  .hero__title {
+    font-size: var(--font-size-h1);
+    line-height: var(--line-height-h1);
+  }
+}
