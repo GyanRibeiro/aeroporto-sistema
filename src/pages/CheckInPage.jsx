@@ -1,7 +1,6 @@
 /*
  * CheckInPage (página) — aba "Check-in" (DESIGN.md 5.2).
- * Reaproveita os componentes de src/features/checkin/. Até a etapa 5 eles mantêm
- * os estilos atuais (styles.css); na etapa 5 passam a usar src/ui/ e os tokens.
+ * Reaproveita os componentes de src/features/checkin/, estilizados com src/ui/ e os tokens.
  * Props: nenhuma.
  */
 import CheckInFeature from '../features/checkin/CheckInPage.jsx';

@@ -1,32 +1,40 @@
+/*
+ * CheckInPage (feature) — check-in à esquerda e fila de embarque à direita (DESIGN.md 5.2).
+ * Lê os voos do estado compartilhado e chama refresh() após o check-in, para as outras abas.
+ * Props: nenhuma.
+ */
 import { useState } from 'react';
-import mockData from '../../data/mockData.js';
+import { Plane } from 'lucide-react';
+import { useAirport } from '../../state/AirportContext.jsx';
+import Alert from '../../ui/Alert.jsx';
+import Card from '../../ui/Card.jsx';
+import Select from '../../ui/Select.jsx';
+import StatusBadge from '../../ui/StatusBadge.jsx';
 import checkin from './index.js';
 import CheckInForm from './CheckInForm.jsx';
 import BoardingQueueList from './BoardingQueueList.jsx';
 import CallNextButton from './CallNextButton.jsx';
 import PassengerCard from './PassengerCard.jsx';
+import './CheckIn.css';
 
-const { flights } = mockData;
 const { checkInPassenger, callNextPassenger, getBoardingLine } = checkin;
-const initialFlight = flights.find((flight) => flight.status === 'boarding') ?? flights[0];
-
-const statusLabels = {
-  on_time: 'No horário',
-  delayed: 'Atrasado',
-  boarding: 'Em embarque',
-  cancelled: 'Cancelado',
-  departed: 'Partiu',
-};
 
 // Entrada: nenhuma. Saída: formulário e painel de embarque com a fila do voo escolhido.
 export default function CheckInPage() {
-  const [flightCode, setFlightCode] = useState(initialFlight.code);
-  const [boardingLine, setBoardingLine] = useState(() => getBoardingLine(initialFlight.code));
+  const { flights, refresh } = useAirport();
+  const [flightCode, setFlightCode] = useState(
+    () => (flights.find((flight) => flight.status === 'boarding') ?? flights[0]).code,
+  );
+  const [boardingLine, setBoardingLine] = useState(() => getBoardingLine(flightCode));
   const [checkInResult, setCheckInResult] = useState(null);
   const [calledPassenger, setCalledPassenger] = useState(null);
   const [boardingMessage, setBoardingMessage] = useState('');
 
   const flight = flights.find((item) => item.code === flightCode);
+  const flightOptions = flights.map((item) => ({
+    value: item.code,
+    label: `${item.code} · ${item.origin} → ${item.destination}`,
+  }));
 
   // Entrada: código do voo. Saída: nenhuma. Atualiza a fila exibida.
   function selectFlight(code) {
@@ -39,7 +47,8 @@ export default function CheckInPage() {
   // Entrada: passageiro escolhido. Saída: nenhuma. Exibe o resultado e a fila atualizada.
   function handleCheckIn(passenger) {
     const result = checkInPassenger(passenger.id);
-    setCheckInResult(result);
+    setCheckInResult({ ...result, id: Date.now() });
+    refresh();
 
     if (result.ok) {
       if (flightCode === passenger.flightCode) {
@@ -66,47 +75,48 @@ export default function CheckInPage() {
 
   return (
     <div className="checkin-layout">
-      <section className="checkin-panel" aria-labelledby="checkin-heading">
-        <h2 id="checkin-heading">Check-in de passageiros</h2>
+      <Card title="Check-in de passageiros" className="checkin-panel">
         <CheckInForm onCheckIn={handleCheckIn} onSearch={() => setCheckInResult(null)} />
-        <div role="status">
-          {checkInResult && (
-            <p className={checkInResult.ok ? 'notice notice-success' : 'notice notice-error'}>
-              {checkInResult.message}
-            </p>
-          )}
-        </div>
-      </section>
+        {checkInResult && (
+          <Alert
+            key={checkInResult.id}
+            variant={checkInResult.ok ? 'success' : 'error'}
+            onClose={() => setCheckInResult(null)}
+          >
+            {checkInResult.message}
+          </Alert>
+        )}
+      </Card>
 
-      <section className="checkin-panel" aria-labelledby="boarding-heading">
-        <h2 id="boarding-heading">Fila de embarque</h2>
-        <label htmlFor="boarding-flight">Voo</label>
-        <select id="boarding-flight" value={flightCode} onChange={(event) => selectFlight(event.target.value)}>
-          {flights.map((item) => (
-            <option key={item.code} value={item.code}>
-              {item.code} · {item.origin} → {item.destination}
-            </option>
-          ))}
-        </select>
-
+      <Card title="Fila de embarque" className="checkin-panel">
+        <Select
+          id="boarding-flight"
+          label="Voo"
+          icon={Plane}
+          options={flightOptions}
+          value={flightCode}
+          onChange={(event) => selectFlight(event.target.value)}
+        />
         <div className="flight-details">
-          <span>Portão {flight.gate}</span>
-          <span className="badge" data-boarding={flight.status === 'boarding'}>
-            {statusLabels[flight.status]}
-          </span>
+          <span>Portão <strong>{flight.gate}</strong></span>
+          <StatusBadge status={flight.status} />
         </div>
         <BoardingQueueList passengers={boardingLine} emptyMessage={boardingMessage} />
-        <CallNextButton canCall={flight.status === 'boarding'} onCallNext={handleCallNext} />
+        <CallNextButton
+          canCall={flight.status === 'boarding'}
+          isQueueEmpty={boardingLine.length === 0}
+          onCallNext={handleCallNext}
+        />
 
         <div role="status">
           {calledPassenger && (
             <div className="called-passenger">
-              <h3>Último passageiro chamado</h3>
-              <PassengerCard passenger={calledPassenger} />
+              <h3 className="called-passenger__title">Último passageiro chamado</h3>
+              <PassengerCard passenger={calledPassenger} headingLevel={4} />
             </div>
           )}
         </div>
-      </section>
+      </Card>
     </div>
   );
 }
