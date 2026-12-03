@@ -1,0 +1,156 @@
+/*
+ * Design tokens do ADA Airport.
+ * Fonte da verdade: docs/design/DESIGN.md, seção 2.
+ * Nenhum componente deve usar cor, fonte, tamanho ou espaçamento fora daqui.
+ */
+:root {
+  /* 2.1 Cores — marca */
+  --color-navy-900: #0B1F4B;
+  --color-navy-700: #1A3A7A;
+  --color-navy-100: #E8ECF6;
+  --color-orange-500: #F26B21;
+  --color-orange-600: #D95A14;
+  --color-orange-100: #FDEBDD;
+
+  /* 2.2 Cores — neutras */
+  --color-bg: #F7F5F2;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F1EFEB;
+  --color-border: #E4E1DC;
+  --color-text: #1C1C1E;
+  --color-text-muted: #6B6B70;
+  --color-white: #FFFFFF;
+  --color-white-85: rgba(255, 255, 255, 0.85);
+  --color-white-80: rgba(255, 255, 255, 0.8);
+  --color-white-hover: rgba(255, 255, 255, 0.12);
+  --color-white-tab-hover: rgba(255, 255, 255, 0.08);
+
+  /* 2.3 Cores — semânticas (status de voo e feedback) */
+  --color-success-text: #1F7A45;
+  --color-success-bg: #E3F4EA;
+  --color-warning-text: #9A6212;
+  --color-warning-bg: #FDF1DC;
+  --color-info-text: #1A3A7A;
+  --color-info-bg: #E8ECF6;
+  --color-neutral-text: #55555A;
+  --color-neutral-bg: #EDEDEF;
+  --color-error-text: #B0302A;
+  --color-error-bg: #FBE5E3;
+
+  --color-status-on-time-text: var(--color-success-text);
+  --color-status-on-time-bg: var(--color-success-bg);
+  --color-status-delayed-text: var(--color-warning-text);
+  --color-status-delayed-bg: var(--color-warning-bg);
+  --color-status-boarding-text: var(--color-info-text);
+  --color-status-boarding-bg: var(--color-info-bg);
+  --color-status-departed-text: var(--color-neutral-text);
+  --color-status-departed-bg: var(--color-neutral-bg);
+  --color-status-cancelled-text: var(--color-error-text);
+  --color-status-cancelled-bg: var(--color-error-bg);
+
+  /* 2.5 Tipografia */
+  --font-heading: 'Poppins', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: ui-monospace, Consolas, 'Courier New', monospace;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --font-size-display: 40px;
+  --line-height-display: 48px;
+  --font-size-h1: 32px;
+  --line-height-h1: 40px;
+  --font-size-h2: 24px;
+  --line-height-h2: 32px;
+  --font-size-h3: 18px;
+  --line-height-h3: 26px;
+  --font-size-body: 16px;
+  --line-height-body: 24px;
+  --font-size-caption: 13px;
+  --line-height-caption: 18px;
+  --font-size-overline: 12px;
+  --line-height-overline: 16px;
+  --letter-spacing-overline: 0.06em;
+  --font-size-mono: 15px;
+  --line-height-mono: 22px;
+  --font-size-seat: 13px;
+  --font-size-logo: 22px;
+
+  /* 2.6 Espaçamento (base 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* 2.7 Raios, bordas e elevação */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --border-width-strong: 1.5px;
+  --border-width-focus: 2px;
+  --shadow-sm: 0 1px 2px rgba(11, 31, 75, 0.06);
+  --shadow-md: 0 4px 16px rgba(11, 31, 75, 0.08);
+  --shadow-lg: 0 12px 32px rgba(11, 31, 75, 0.14);
+  --shadow-focus-input: 0 0 0 4px rgba(242, 107, 33, 0.15);
+
+  /* Foco visível (3.1) */
+  --focus-outline: 2px solid var(--color-orange-500);
+  --focus-offset: 2px;
+
+  /* 2.8 Movimento */
+  --duration-fast: 150ms;
+  --easing-out: ease-out;
+  --transition-base: color var(--duration-fast) var(--easing-out),
+    background-color var(--duration-fast) var(--easing-out),
+    border-color var(--duration-fast) var(--easing-out),
+    box-shadow var(--duration-fast) var(--easing-out),
+    transform var(--duration-fast) var(--easing-out);
+  --hover-lift: translateY(-1px);
+
+  /* 2.9 Iconografia */
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+  --icon-xl: 32px;
+
+  /* 2.10 Layout e dimensões de componentes */
+  --container-max: 1120px;
+  --container-padding: var(--space-5);
+  --grid-columns: 12;
+  --grid-gap: var(--space-5);
+
+  --utility-bar-height: 32px;
+  --header-height: 72px;
+  --tabs-height: 72px;
+  --tab-indicator-height: 4px;
+  --hero-height: 280px;
+  --hero-band-height: 160px;
+  --hero-overlap: 64px;
+  --hero-overlay: linear-gradient(180deg, rgba(11, 31, 75, 0.35), rgba(11, 31, 75, 0.75));
+
+  --button-height: 52px;
+  --input-height: 56px;
+  --pill-height: 44px;
+  --badge-height: 28px;
+  --badge-dot: 6px;
+  --swap-button-size: 48px;
+  --seat-size: 40px;
+  --seat-aisle: 32px;
+  --disabled-opacity: 0.45;
+}
+
+/* Mobile (< 768px) */
+@media (max-width: 767px) {
+  :root {
+    --container-padding: var(--space-4);
+    --hero-height: 200px;
+  }
+}
