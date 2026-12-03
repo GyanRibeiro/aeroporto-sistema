@@ -6,7 +6,7 @@
  * Regras: nunca clonar os objetos de voo/passageiro; nunca chamar a lógica dentro de setState.
  *
  * AirportProvider — props: children.
- * useAirport() — retorna { flightMap, flights, passengers, refresh }.
+ * useAirport() — retorna { flightMap, flights, passengers, baggage, refresh }.
  */
 import { createContext, useCallback, useContext, useMemo, useState } from 'react';
 import mockData from '../data/mockData.js';
@@ -28,6 +28,7 @@ export function AirportProvider({ children }) {
       flightMap,
       flights: Array.from(flightMap.values()),
       passengers: [...mockData.passengers],
+      baggage: [...mockData.baggage],
       refresh,
     }),
     [flightMap, refresh],

@@ -1,0 +1,97 @@
+/* Aba Bagagens (DESIGN.md 5.4): formulário de despacho e porão em pilha. */
+.baggage-form,
+.baggage-hold {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.baggage-form .card__header,
+.baggage-hold .card__header {
+  margin-bottom: 0;
+}
+
+.baggage-form__fields {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.baggage-hold__totals {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-md);
+}
+
+.baggage-hold__totals strong {
+  font-family: var(--font-mono);
+  color: var(--color-navy-900);
+}
+
+/* Pilha: malas empilhadas, com a "base do porão" marcada embaixo */
+.baggage-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0 0 var(--space-3);
+  list-style: none;
+  border-bottom: var(--tab-indicator-height) solid var(--color-navy-900);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+}
+
+.baggage-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.baggage-item--top {
+  background: var(--color-orange-100);
+  border-color: var(--color-orange-500);
+  box-shadow: var(--shadow-md);
+}
+
+.baggage-item__icon {
+  flex-shrink: 0;
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  color: var(--color-navy-700);
+}
+
+.baggage-item__info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.baggage-item__weight {
+  font-family: var(--font-mono);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy-900);
+}
+
+.baggage-hold__note {
+  font-weight: var(--font-weight-semibold);
+}
+
+.baggage-hold__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.baggage-hold__hint {
+  margin: 0;
+  color: var(--color-text-muted);
+}
