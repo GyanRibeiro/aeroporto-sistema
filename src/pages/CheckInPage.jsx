@@ -13,7 +13,9 @@ export default function CheckInPage() {
       <Hero
         title="Check-in e embarque"
         subtitle="Faça o check-in e acompanhe a fila de embarque."
+        layout="split"
         image="/images/checkin.jpg"
+        imagePosition="60% 10%"
         imageAlt="Casal com malas de mão conversando no corredor envidraçado de um aeroporto"
       />
       <div className="page__content container">

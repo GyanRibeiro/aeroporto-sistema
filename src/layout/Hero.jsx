@@ -9,11 +9,26 @@
  *  - imageAlt: descrição da foto (obrigatória quando há image)
  *  - imagePosition: object-position da foto (padrão 'center')
  *  - overlap: reserva espaço embaixo para o card que sobe 64px sobre o hero (só no Painel de voos)
+ *  - layout: 'full' (padrão, foto na largura toda) | 'split' (só com image: título sobre navy
+ *    à esquerda e foto à direita, ~340px; no mobile, foto inteira com o título embaixo)
  */
 import './Hero.css';
 
-export default function Hero({ title, subtitle, image, imageAlt, imagePosition = 'center', overlap = false }) {
-  const classes = ['hero', image ? 'hero--photo' : 'hero--band', overlap && 'hero--overlap']
+export default function Hero({
+  title,
+  subtitle,
+  image,
+  imageAlt,
+  imagePosition = 'center',
+  overlap = false,
+  layout = 'full',
+}) {
+  const classes = [
+    'hero',
+    image ? 'hero--photo' : 'hero--band',
+    image && layout === 'split' && 'hero--split',
+    overlap && 'hero--overlap',
+  ]
     .filter(Boolean)
     .join(' ');
 

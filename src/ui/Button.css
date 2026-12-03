@@ -1,6 +1,5 @@
-/* Button (DESIGN.md 3.1). Seletores com duas classes para vencer os estilos
-   de elemento do styles.css legado enquanto ele existir (até a etapa 5). */
-.btn.btn {
+/* Button (DESIGN.md 3.1). */
+.btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -18,12 +17,12 @@
   transition: var(--transition-base);
 }
 
-.btn.btn:focus-visible {
+.btn:focus-visible {
   outline: var(--focus-outline);
   outline-offset: var(--focus-offset);
 }
 
-.btn.btn:disabled {
+.btn:disabled {
   opacity: var(--disabled-opacity);
   cursor: not-allowed;
 }
@@ -45,7 +44,7 @@
   to { transform: rotate(360deg); }
 }
 
-.btn--full.btn--full {
+.btn--full {
   width: 100%;
 }
 

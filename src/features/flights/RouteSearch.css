@@ -1,4 +1,4 @@
-/* RouteSearchCard e CityFields (DESIGN.md 5.1). Duas classes vencem o styles.css legado (até a etapa 5). */
+/* RouteSearchCard e CityFields (DESIGN.md 5.1). */
 .route-search__form {
   display: flex;
   flex-direction: column;
@@ -50,14 +50,14 @@
   padding-right: calc(var(--swap-button-size) + var(--space-3));
 }
 
-.city-fields__label.city-fields__label {
+.city-fields__label {
   display: block;
   margin: 0;
   font-weight: var(--font-weight-semibold);
   color: var(--color-text-muted);
 }
 
-.city-fields__select.city-fields__select {
+.city-fields__select {
   width: 100%;
   min-height: var(--pill-height);
   margin: 0;
@@ -74,7 +74,7 @@
   cursor: pointer;
 }
 
-.city-fields__select.city-fields__select:focus-visible {
+.city-fields__select:focus-visible {
   outline: var(--focus-outline);
   outline-offset: var(--focus-offset);
 }
@@ -96,7 +96,7 @@
 }
 
 /* Botão circular sobre o divisor, à direita */
-.city-fields__swap.city-fields__swap {
+.city-fields__swap {
   position: absolute;
   top: 50%;
   right: var(--space-4);
@@ -117,14 +117,14 @@
   transition: var(--transition-base);
 }
 
-.city-fields__swap.city-fields__swap:hover {
+.city-fields__swap:hover {
   color: var(--color-navy-900);
   background: var(--color-surface);
   border-color: var(--color-navy-700);
   box-shadow: var(--shadow-md);
 }
 
-.city-fields__swap.city-fields__swap:focus-visible {
+.city-fields__swap:focus-visible {
   outline: var(--focus-outline);
   outline-offset: var(--focus-offset);
 }

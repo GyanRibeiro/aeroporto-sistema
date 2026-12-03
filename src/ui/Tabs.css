@@ -1,4 +1,4 @@
-/* Tabs e TabPanel (DESIGN.md 3.8). Duas classes vencem o styles.css legado (até a etapa 5). */
+/* Tabs e TabPanel (DESIGN.md 3.8). */
 .tabs {
   background: var(--color-navy-900);
 }
@@ -13,7 +13,7 @@
   display: none;
 }
 
-.tabs__tab.tabs__tab {
+.tabs__tab {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -35,13 +35,13 @@
   transition: var(--transition-base);
 }
 
-.tabs__tab.tabs__tab:hover {
+.tabs__tab:hover {
   color: var(--color-white);
   background: var(--color-white-tab-hover);
 }
 
 /* Contorno para dentro, para não ser cortado pela rolagem horizontal */
-.tabs__tab.tabs__tab:focus-visible {
+.tabs__tab:focus-visible {
   outline: var(--focus-outline);
   outline-offset: calc(-1 * var(--border-width-focus) - var(--focus-offset));
 }

@@ -19,7 +19,7 @@
   margin-bottom: var(--space-5);
 }
 
-.card__title.card__title {
+.card__title {
   margin: 0;
   font-family: var(--font-heading);
   font-size: var(--font-size-h2);

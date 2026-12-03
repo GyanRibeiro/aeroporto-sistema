@@ -1,4 +1,4 @@
-/* UtilityBar (DESIGN.md 4). Duas classes vencem o styles.css legado (até a etapa 5). */
+/* UtilityBar (DESIGN.md 4). */
 .utility-bar {
   background: var(--color-surface-muted);
   border-bottom: var(--border-width) solid var(--color-border);
@@ -22,7 +22,7 @@
   border-left: var(--border-width) solid var(--color-border);
 }
 
-.utility-bar__item.utility-bar__item {
+.utility-bar__item {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
@@ -40,12 +40,12 @@
   transition: var(--transition-base);
 }
 
-.utility-bar__item.utility-bar__item:hover {
+.utility-bar__item:hover {
   color: var(--color-navy-900);
   background: var(--color-navy-hover);
 }
 
-.utility-bar__item.utility-bar__item:focus-visible {
+.utility-bar__item:focus-visible {
   outline: var(--focus-outline);
   outline-offset: calc(-1 * var(--border-width-focus));
 }
@@ -53,4 +53,15 @@
 .utility-bar__icon {
   width: var(--icon-sm);
   height: var(--icon-sm);
+}
+
+/* Mobile: menos espaçamento para os quatro itens caberem em 375px */
+@media (max-width: 767px) {
+  .utility-bar__list {
+    justify-content: center;
+  }
+
+  .utility-bar__item {
+    padding: 0 var(--space-2);
+  }
 }

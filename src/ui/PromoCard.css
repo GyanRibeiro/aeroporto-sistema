@@ -1,4 +1,4 @@
-/* PromoCard (DESIGN.md 5.1 e 5.4). Duas classes no título vencem o styles.css legado (até a etapa 5). */
+/* PromoCard (DESIGN.md 5.1 e 5.4). */
 .promo-card {
   position: relative;
   display: flex;
@@ -42,7 +42,29 @@
   color: var(--color-orange-500);
 }
 
-.promo-card__title.promo-card__title {
+/* Banner horizontal (tablet e desktop): texto à esquerda sobre navy sólido e foto
+   só na parte da direita, para as pessoas aparecerem inteiras e sem camada por cima. */
+@media (min-width: 768px) {
+  .promo-card--banner {
+    align-items: center;
+    min-height: var(--promo-banner-height);
+  }
+
+  .promo-card--banner .promo-card__image {
+    left: var(--promo-banner-photo-start);
+    width: calc(100% - var(--promo-banner-photo-start));
+  }
+
+  .promo-card--banner::after {
+    background: var(--promo-banner-overlay);
+  }
+
+  .promo-card--banner .promo-card__content {
+    max-width: var(--promo-banner-text-width);
+  }
+}
+
+.promo-card__title {
   margin: 0 0 var(--space-3);
   font-family: var(--font-heading);
   font-size: var(--font-size-h2);

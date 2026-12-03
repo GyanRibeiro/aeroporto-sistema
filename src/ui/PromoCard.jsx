@@ -9,6 +9,8 @@
  *  - title: título em branco (H2)
  *  - actionLabel: texto do botão secondary branco (opcional)
  *  - onAction: ação do botão
+ *  - layout: 'card' (padrão, texto embaixo) | 'banner' (faixa horizontal de ~320px: texto à
+ *    esquerda sobre navy, foto nos 65% da direita; no mobile volta ao visual de card)
  *  - className: classe extra
  */
 import { useId } from 'react';
@@ -23,12 +25,14 @@ export default function PromoCard({
   title,
   actionLabel,
   onAction,
+  layout = 'card',
   className = '',
 }) {
   const titleId = useId();
+  const classes = ['promo-card', layout === 'banner' && 'promo-card--banner', className].filter(Boolean).join(' ');
 
   return (
-    <section className={`promo-card ${className}`.trim()} aria-labelledby={titleId}>
+    <section className={classes} aria-labelledby={titleId}>
       <img className="promo-card__image" src={image} alt={imageAlt} style={{ objectPosition: imagePosition }} />
       <div className="promo-card__content">
         {overline && <p className="promo-card__overline text-overline">{overline}</p>}

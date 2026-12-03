@@ -1,6 +1,7 @@
 /*
  * Tabs — barra de abas navy (DESIGN.md 3.8), com navegação por setas, Home e End.
- * Usar junto com TabPanel, passando o mesmo idPrefix.
+ * Usar junto com TabPanel, passando o mesmo idPrefix. Só o painel ativo existe no DOM,
+ * então só a aba ativa aponta para ele em aria-controls.
  * Props:
  *  - tabs: array de { id, label, icon } (icon é um componente do lucide-react)
  *  - activeId: id da aba ativa
@@ -51,7 +52,7 @@ export default function Tabs({ tabs, activeId, onChange, label, idPrefix = 'tabs
               role="tab"
               id={getTabId(idPrefix, id)}
               aria-selected={selected}
-              aria-controls={getPanelId(idPrefix, id)}
+              aria-controls={selected ? getPanelId(idPrefix, id) : undefined}
               tabIndex={selected ? 0 : -1}
               className={`tabs__tab${selected ? ' tabs__tab--active' : ''}`}
               onClick={() => onChange(id)}

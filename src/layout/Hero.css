@@ -1,4 +1,4 @@
-/* Hero (DESIGN.md 4). Duas classes no título vencem o styles.css legado (até a etapa 5). */
+/* Hero (DESIGN.md 4). */
 .hero {
   position: relative;
   display: flex;
@@ -45,7 +45,7 @@
   padding-block: var(--space-5);
 }
 
-.hero__title.hero__title {
+.hero__title {
   margin: 0;
   font-family: var(--font-heading);
   font-size: var(--font-size-display);
@@ -54,20 +54,52 @@
   color: var(--color-white);
 }
 
-.hero--band .hero__title.hero__title {
+.hero--band .hero__title {
   font-size: var(--font-size-h1);
   line-height: var(--line-height-h1);
 }
 
+/* O DESIGN.md pede branco a 85%, mas sobre as partes claras das fotos isso fica abaixo
+   de 4,5:1 (texto de 16px). Branco 100% passa em todos os pontos medidos (mín. 5,2:1). */
 .hero__subtitle {
   margin: 0;
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
-  color: var(--color-white-85);
+  color: var(--color-white);
+}
+
+/* Hero dividido (Check-in) */
+.hero--split {
+  min-height: var(--hero-split-height);
+}
+
+@media (min-width: 768px) {
+  .hero--split .hero__image {
+    left: var(--hero-split-photo-start);
+    width: calc(100% - var(--hero-split-photo-start));
+  }
+
+  .hero--split::after {
+    background: var(--hero-split-overlay);
+  }
+
+  /* O texto fica só na parte navy (do início do container até onde a foto começa) */
+  .hero--split .hero__content > * {
+    max-width: calc(min(100vw, var(--container-max)) * var(--hero-split-ratio) - var(--container-padding) - var(--space-5));
+  }
 }
 
 @media (max-width: 767px) {
-  .hero__title.hero__title {
+  /* Foto na largura toda e título embaixo, para não cobrir os rostos */
+  .hero--split {
+    align-items: flex-end;
+  }
+
+  .hero--split::after {
+    background: var(--hero-split-overlay-mobile);
+  }
+
+  .hero__title {
     font-size: var(--font-size-h1);
     line-height: var(--line-height-h1);
   }

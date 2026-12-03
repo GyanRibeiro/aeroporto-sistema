@@ -1,5 +1,5 @@
-/* Pill (DESIGN.md 3.4). Duas classes vencem o styles.css legado (até a etapa 5). */
-.pill.pill {
+/* Pill (DESIGN.md 3.4). */
+.pill {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
@@ -18,23 +18,23 @@
   transition: var(--transition-base);
 }
 
-.pill.pill:hover:not(:disabled) {
+.pill:hover:not(:disabled) {
   color: var(--color-navy-700);
   background: var(--color-navy-100);
   border-color: var(--color-navy-700);
   transform: var(--hover-lift);
 }
 
-.pill.pill:active:not(:disabled) {
+.pill:active:not(:disabled) {
   transform: none;
 }
 
-.pill.pill:focus-visible {
+.pill:focus-visible {
   outline: var(--focus-outline);
   outline-offset: var(--focus-offset);
 }
 
-.pill.pill:disabled {
+.pill:disabled {
   opacity: var(--disabled-opacity);
   cursor: not-allowed;
   color: var(--color-text);

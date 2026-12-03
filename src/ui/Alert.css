@@ -36,8 +36,8 @@
   background: var(--color-info-bg);
 }
 
-/* Botão fechar (duas classes vencem o styles.css legado até a etapa 5) */
-.alert__close.alert__close {
+/* Botão fechar */
+.alert__close {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -53,12 +53,12 @@
   transition: var(--transition-base);
 }
 
-.alert__close.alert__close:hover {
+.alert__close:hover {
   color: inherit;
   background: var(--color-navy-hover);
 }
 
-.alert__close.alert__close:focus-visible {
+.alert__close:focus-visible {
   outline: var(--focus-outline);
   outline-offset: var(--focus-offset);
 }

@@ -1,11 +1,11 @@
-/* RouteResults e RouteCard (DESIGN.md 5.1). Duas classes vencem o styles.css legado (até a etapa 5). */
+/* RouteResults e RouteCard (DESIGN.md 5.1). */
 .route-results {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
 }
 
-.route-results__title.route-results__title {
+.route-results__title {
   margin: 0;
   font-family: var(--font-body);
   font-size: var(--font-size-h3);

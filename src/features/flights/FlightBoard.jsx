@@ -22,6 +22,7 @@ const STATUS_FILTER_OPTIONS = [
   { value: '', label: 'Todos' },
   ...Object.entries(FLIGHT_STATUS_LABELS).map(([value, label]) => ({ value, label })),
 ];
+const CLOSED_STATUSES = ['departed', 'cancelled'];
 const SORT_OPTIONS = [
   { value: 'asc', label: 'Horário crescente' },
   { value: 'desc', label: 'Horário decrescente' },
@@ -39,10 +40,17 @@ export default function FlightBoard() {
   );
 
   // Entrada: código do voo e novo status. Saída: nenhuma. Chama a lógica, atualiza o estado e mostra o resultado.
+  // Se a linha some (filtro) ou o select fica desabilitado (voo encerrado), o foco vai para o filtro de status.
   function handleStatusChange(code, newStatus) {
     const result = updateFlightStatus(flightMap, code, newStatus);
     refresh();
     setFeedback({ ok: result.ok, message: translateFlightStatusMessage(result.message), id: Date.now() });
+
+    const rowLeavesList = Boolean(statusFilter) && newStatus !== statusFilter;
+    const rowGetsLocked = CLOSED_STATUSES.includes(newStatus);
+    if (result.ok && (rowLeavesList || rowGetsLocked)) {
+      document.getElementById('flight-filter-status')?.focus();
+    }
   }
 
   return (

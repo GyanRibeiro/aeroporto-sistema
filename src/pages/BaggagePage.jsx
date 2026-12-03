@@ -45,7 +45,9 @@ export default function BaggagePage({ onComingSoon }) {
           />
           <PromoCard
             className="baggage-page__promo"
+            layout="banner"
             image="/images/viagem-grupo.jpg"
+            imagePosition="center 70%"
             imageAlt="Grupo de amigos admirando montanhas durante uma viagem"
             overline="Para a turma toda"
             title="Viaje em grupo com a ADA Airport"

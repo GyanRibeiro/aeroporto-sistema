@@ -138,7 +138,21 @@
   --hero-overlap: 64px;
   --hero-overlay: linear-gradient(180deg, rgba(11, 31, 75, 0.35), rgba(11, 31, 75, 0.75));
   --promo-overlay: linear-gradient(180deg, rgba(11, 31, 75, 0.1) 0%, rgba(11, 31, 75, 0.55) 45%, rgba(11, 31, 75, 0.92) 100%);
+  /* Hero dividido (Check-in): título sobre navy à esquerda e foto a partir de 38% do container.
+     A conta usa o container, e não a janela, para o título nunca invadir a foto em telas largas. */
+  --hero-split-height: 340px;
+  --hero-split-ratio: 0.38;
+  --hero-split-photo-start: calc((100% - min(100%, var(--container-max))) / 2 + min(100%, var(--container-max)) * var(--hero-split-ratio));
+  --hero-split-overlay: linear-gradient(90deg, rgba(11, 31, 75, 1) 0%, rgba(11, 31, 75, 1) calc(var(--hero-split-photo-start) + var(--space-5)), rgba(11, 31, 75, 0) 50%);
+  /* Mobile: clara em cima (rostos) e escura a partir de 45% da altura, onde fica o texto */
+  --hero-split-overlay-mobile: linear-gradient(180deg, rgba(11, 31, 75, 0.25) 0%, rgba(11, 31, 75, 0.25) 30%, rgba(11, 31, 75, 0.8) 45%, rgba(11, 31, 75, 0.92) 100%);
   --promo-min-height: 280px;
+  /* Banner horizontal: texto sobre navy à esquerda; a foto ocupa da marca de 35% até a direita.
+     O degradê esconde a emenda (navy até 38%) e some até a metade, deixando a foto nítida. */
+  --promo-banner-height: 320px;
+  --promo-banner-text-width: 35%;
+  --promo-banner-photo-start: 35%;
+  --promo-banner-overlay: linear-gradient(90deg, rgba(11, 31, 75, 1) 0%, rgba(11, 31, 75, 1) 38%, rgba(11, 31, 75, 0) 50%);
 
   --button-height: 52px;
   --input-height: 56px;
@@ -168,6 +182,7 @@
   :root {
     --container-padding: var(--space-4);
     --hero-height: 200px;
+    --hero-split-height: 240px; /* foto inteira no mobile, com o título embaixo dos rostos */
     --seat-gap: var(--space-1);
     --seat-size: 36px; /* 40px não cabe em 375px com corredor e número da fileira */
     --fuselage-nose-radius: 120px;
