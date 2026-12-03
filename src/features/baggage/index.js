@@ -4,7 +4,7 @@
 const { flights, baggage } = require('../../data/mockData.js');
 const { isFlightOpen } = require('../../helpers/flights.js');
 const { generateBaggageTag } = require('../../helpers/format.js');
-const { createStack, push } = require('../../structures/stack.js');
+const { createStack, push, pop, peek, isEmpty, toArray } = require('../../structures/stack.js');
 
 // Regra 2: limites por passageiro e por mala.
 const MAX_BAGS_PER_PASSENGER = 2;
@@ -81,4 +81,69 @@ function checkBaggage(passenger, weightKg) {
   return { ok: true, message: `Mala ${bag.tag} despachada.`, baggage: bag };
 }
 
-module.exports = { checkBaggage };
+// Entrada: mala. Saída: nenhuma. Tira a mala da lista compartilhada (libera a cota do passageiro).
+function removeFromBaggageList(bag) {
+  const index = baggage.indexOf(bag);
+  if (index !== -1) {
+    baggage.splice(index, 1);
+  }
+}
+
+// Entrada: código do voo. Saída: mala do topo do porão (removida) ou null.
+// Regra 4: só descarrega depois que o voo partiu (departed), sempre pelo topo.
+function unloadNextBaggage(flightCode) {
+  const flight = flights.find((item) => item.code === flightCode);
+  if (!flight || flight.status !== 'departed') {
+    return null;
+  }
+
+  return pop(holdsByFlight[flightCode]);
+}
+
+// Entrada: nenhuma. Saída: { ok, message, baggage }.
+// Regra 5: tira a última ação do histórico e remove a mala do topo do porão.
+// Enquanto o voo está aberto nada foi descarregado, então essa mala é sempre o topo do porão.
+function undoLastAction() {
+  if (isEmpty(actionHistory)) {
+    return { ok: false, message: 'Nada para desfazer.', baggage: null };
+  }
+
+  const bag = peek(actionHistory).baggage;
+  const flight = flights.find((item) => item.code === bag.flightCode);
+  if (!isFlightOpen(flight)) {
+    return { ok: false, message: `O voo ${bag.flightCode} já partiu. Não dá para desfazer.`, baggage: null };
+  }
+
+  pop(actionHistory);
+  pop(holdsByFlight[bag.flightCode]);
+  removeFromBaggageList(bag);
+
+  return { ok: true, message: `Despacho da mala ${bag.tag} desfeito.`, baggage: bag };
+}
+
+// Entrada: nenhuma. Saída: true se há alguma ação para desfazer (habilita o botão "Desfazer").
+function canUndo() {
+  return !isEmpty(actionHistory);
+}
+
+// Entrada: código do voo. Saída: array das malas do porão, do topo para a base (para a tela).
+function getHold(flightCode) {
+  const hold = holdsByFlight[flightCode];
+  return hold ? toArray(hold) : [];
+}
+
+// Entrada: código do voo. Saída: { count, totalWeightKg } das malas que estão no porão.
+function getHoldTotals(flightCode) {
+  const bags = getHold(flightCode);
+  const totalWeightKg = bags.reduce((sum, bag) => sum + bag.weightKg, 0);
+  return { count: bags.length, totalWeightKg };
+}
+
+module.exports = {
+  checkBaggage,
+  unloadNextBaggage,
+  undoLastAction,
+  canUndo,
+  getHold,
+  getHoldTotals,
+};
