@@ -1,0 +1,198 @@
+/* Aba Assentos (DESIGN.md 5.3): seletores, fuselagem, assentos, legenda e painel. */
+.seat-selectors__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+/* Fuselagem: card com o topo arredondado como o nariz do avião */
+.fuselage {
+  overflow-x: auto;
+  padding: var(--space-7) var(--space-5) var(--space-5);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--fuselage-nose-radius) var(--fuselage-nose-radius) var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* Centralizado com margem automática (rolagem horizontal continua funcionando se faltar espaço) */
+.seat-map {
+  display: flex;
+  flex-direction: column;
+  gap: var(--seat-gap);
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.seat-map__row {
+  display: flex;
+  align-items: center;
+  gap: var(--seat-gap);
+}
+
+.seat-map__row--header {
+  margin-bottom: var(--space-1);
+}
+
+.seat-map__row-label,
+.seat-map__letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-seat);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+}
+
+.seat-map__row-label {
+  width: var(--seat-row-label);
+}
+
+.seat-map__letter {
+  width: var(--seat-size);
+}
+
+/* Corredor: espaço extra antes da primeira coluna da segunda metade */
+.seat-map__cell--aisle {
+  margin-left: calc(var(--seat-aisle) - var(--seat-gap));
+}
+
+/* Assento */
+.seat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--seat-size);
+  height: var(--seat-size);
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-seat);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: var(--border-width-strong) solid var(--color-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.seat:hover:not([aria-disabled='true']) {
+  border-color: var(--color-navy-700);
+  transform: var(--hover-lift);
+}
+
+.seat:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+.seat--preferred {
+  background: var(--color-orange-100);
+  border-color: var(--color-orange-500);
+}
+
+.seat--selected {
+  color: var(--color-navy-900);
+  background: var(--color-orange-500);
+  border-color: var(--color-orange-500);
+}
+
+.seat--occupied {
+  color: var(--color-text-muted);
+  background: var(--color-surface-muted);
+  border-color: var(--color-border);
+}
+
+.seat[aria-disabled='true'] {
+  cursor: not-allowed;
+}
+
+.seat__icon {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}
+
+/* Legenda */
+.seat-legend {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.seat-legend__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.seat.seat-legend__swatch {
+  width: var(--seat-legend-swatch);
+  height: var(--seat-legend-swatch);
+  cursor: default;
+}
+
+/* Painel lateral */
+.seat-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.seat-panel .card__header {
+  margin-bottom: 0;
+}
+
+.seat-panel__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-4);
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-md);
+}
+
+.seat-panel__stats dt {
+  font-size: var(--font-size-overline);
+  line-height: var(--line-height-overline);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--letter-spacing-overline);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.seat-panel__stats dd {
+  margin: 0;
+  color: var(--color-navy-900);
+}
+
+.seat-panel__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.seat-panel__hint {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 767px) {
+  .seat-selectors__fields {
+    grid-template-columns: 1fr;
+  }
+
+  .fuselage {
+    padding: var(--space-6) var(--space-3) var(--space-4);
+  }
+}

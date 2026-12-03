@@ -148,6 +148,10 @@
   --swap-button-size: 48px;
   --seat-size: 40px;
   --seat-aisle: 32px;
+  --seat-gap: var(--space-2);
+  --seat-row-label: var(--space-5);
+  --seat-legend-swatch: var(--space-5);
+  --fuselage-nose-radius: 160px;
   --disabled-opacity: 0.45;
   --toast-max-width: 360px;
 }
@@ -164,5 +168,8 @@
   :root {
     --container-padding: var(--space-4);
     --hero-height: 200px;
+    --seat-gap: var(--space-1);
+    --seat-size: 36px; /* 40px não cabe em 375px com corredor e número da fileira */
+    --fuselage-nose-radius: 120px;
   }
 }
