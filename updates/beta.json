@@ -1,0 +1,15 @@
+{
+  "payload": {
+    "version": "0.9.0-beta.483",
+    "build": 9000200483,
+    "channel": "beta",
+    "url": "https://corebka.vercel.app/downloads/CoreBKA-Setup.exe",
+    "size": 55794287,
+    "sha256": "a1bca28c623df194aab20e63d65c1042c91fbf5d19a94fade2ba56c60da090d2",
+    "expires_at": "2027-01-02T01:33:47.706187+00:00",
+    "notes": [
+      "Seis jogos aguardam testes da comunidade. O cat\u00e1logo mostra como assinantes podem pedir libera\u00e7\u00e3o via Discord."
+    ]
+  },
+  "signature": "XsT4MDbDsTIDjvEKR/fmGxdXAn2Kpw3xrBaoeaqMxc1syqEJ1lWCOnTCJwNqq4xGHd/W7TwJI9ZMUJbPMyiaCg=="
+}
