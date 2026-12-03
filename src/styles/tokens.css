@@ -137,6 +137,8 @@
   --hero-band-height: 160px;
   --hero-overlap: 64px;
   --hero-overlay: linear-gradient(180deg, rgba(11, 31, 75, 0.35), rgba(11, 31, 75, 0.75));
+  --promo-overlay: linear-gradient(180deg, rgba(11, 31, 75, 0.1) 0%, rgba(11, 31, 75, 0.55) 45%, rgba(11, 31, 75, 0.92) 100%);
+  --promo-min-height: 280px;
 
   --button-height: 52px;
   --input-height: 56px;
@@ -148,6 +150,13 @@
   --seat-aisle: 32px;
   --disabled-opacity: 0.45;
   --toast-max-width: 360px;
+}
+
+/* 2.8 Movimento reduzido: sem deslocamento no hover (o fade é desligado em global.css) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hover-lift: none;
+  }
 }
 
 /* Mobile (< 768px) */

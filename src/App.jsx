@@ -48,7 +48,7 @@ export default function App() {
 
       <main id="conteudo" tabIndex={-1} className="app-main">
         <TabPanel key={activeTab} tabId={activeTab} idPrefix="app">
-          <Page />
+          <Page onComingSoon={showComingSoon} />
         </TabPanel>
       </main>
 

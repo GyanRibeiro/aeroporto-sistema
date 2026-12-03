@@ -6,17 +6,19 @@
  *  - label: texto do rótulo
  *  - helpText: texto de ajuda opcional
  *  - error: mensagem de erro opcional (substitui a ajuda e pinta o campo de vermelho)
+ *  - hideLabel: esconde o rótulo visualmente (continua disponível para leitores de tela)
  *  - className: classe extra para o contêiner
  *  - children: função (describedBy) => controle
  */
 import './Field.css';
 
-export default function Field({ id, label, helpText, error, className = '', children }) {
+export default function Field({ id, label, helpText, error, hideLabel = false, className = '', children }) {
   const messageId = error || helpText ? `${id}-message` : undefined;
+  const labelClass = hideLabel ? 'visually-hidden' : 'field__label text-overline';
 
   return (
     <div className={`field${error ? ' field--error' : ''} ${className}`.trim()}>
-      <label className="field__label text-overline" htmlFor={id}>
+      <label className={labelClass} htmlFor={id}>
         {label}
       </label>
       {children(messageId)}

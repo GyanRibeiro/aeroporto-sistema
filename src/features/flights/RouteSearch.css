@@ -1,0 +1,135 @@
+/* RouteSearchCard e CityFields (DESIGN.md 5.1). Duas classes vencem o styles.css legado (até a etapa 5). */
+.route-search__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.route-search__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.route-search__hint {
+  margin: 0;
+  color: var(--color-error-text);
+}
+
+.route-search__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+}
+
+/* Bloco Origem/Destino */
+.city-fields {
+  position: relative;
+  background: var(--color-surface-muted);
+  border-radius: var(--radius-lg);
+}
+
+.city-fields__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+}
+
+.city-fields__icon {
+  flex-shrink: 0;
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  color: var(--color-navy-900);
+}
+
+.city-fields__control {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding-right: calc(var(--swap-button-size) + var(--space-3));
+}
+
+.city-fields__label.city-fields__label {
+  display: block;
+  margin: 0;
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+}
+
+.city-fields__select.city-fields__select {
+  width: 100%;
+  min-height: var(--pill-height);
+  margin: 0;
+  padding: 0 calc(var(--icon-md) + var(--space-2)) 0 0;
+  appearance: none;
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.city-fields__select.city-fields__select:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+.city-fields__chevron {
+  position: absolute;
+  right: calc(var(--swap-button-size) + var(--space-3));
+  bottom: calc((var(--pill-height) - var(--icon-md)) / 2);
+  width: var(--icon-md);
+  height: var(--icon-md);
+  color: var(--color-navy-900);
+  pointer-events: none;
+}
+
+.city-fields__divider {
+  height: var(--border-width);
+  margin-inline: var(--space-4);
+  background: var(--color-border);
+}
+
+/* Botão circular sobre o divisor, à direita */
+.city-fields__swap.city-fields__swap {
+  position: absolute;
+  top: 50%;
+  right: var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--swap-button-size);
+  min-height: var(--swap-button-size);
+  height: var(--swap-button-size);
+  padding: 0;
+  color: var(--color-navy-900);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-50%);
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.city-fields__swap.city-fields__swap:hover {
+  color: var(--color-navy-900);
+  background: var(--color-surface);
+  border-color: var(--color-navy-700);
+  box-shadow: var(--shadow-md);
+}
+
+.city-fields__swap.city-fields__swap:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+.city-fields__swap svg {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}

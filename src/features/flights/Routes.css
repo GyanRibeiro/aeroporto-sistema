@@ -1,0 +1,151 @@
+/* RouteResults e RouteCard (DESIGN.md 5.1). Duas classes vencem o styles.css legado (até a etapa 5). */
+.route-results {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.route-results__title.route-results__title {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--font-size-h3);
+  line-height: var(--line-height-h3);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-navy-900);
+}
+
+.route-results__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-results__empty {
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+/* Card horizontal da rota */
+.route-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition-base);
+}
+
+.route-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: var(--hover-lift);
+}
+
+.route-card__badge {
+  flex-shrink: 0;
+  min-width: calc(var(--space-8) + var(--space-6));
+  justify-content: center;
+}
+
+.route-card__legs {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-card__leg {
+  display: flex;
+  align-items: center;
+}
+
+.route-card__leg-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.route-card__cities {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+/* Linha tracejada com avião entre os trechos */
+.route-card__connector {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-8);
+  margin-inline: var(--space-3);
+}
+
+.route-card__connector::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: var(--border-width-strong) dashed var(--color-navy-700);
+}
+
+.route-card__plane {
+  position: relative;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  padding: 0 var(--space-1);
+  color: var(--color-navy-700);
+  background: var(--color-surface);
+  box-sizing: content-box;
+  /* O ícone Plane aponta para cima e à direita: girar 45° faz o avião seguir a linha */
+  transform: rotate(45deg);
+}
+
+@media (max-width: 767px) {
+  .route-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .route-card__legs {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .route-card__leg {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* No mobile, a linha vira vertical e o avião aponta para baixo */
+  .route-card__connector {
+    width: auto;
+    height: var(--space-7);
+    margin: 0 0 var(--space-2);
+    padding-left: var(--space-2);
+  }
+
+  .route-card__connector::before {
+    left: calc(var(--space-2) + var(--icon-md) / 2 + var(--space-1));
+    right: auto;
+    top: 0;
+    bottom: 0;
+    border-top: 0;
+    border-left: var(--border-width-strong) dashed var(--color-navy-700);
+  }
+
+  .route-card__plane {
+    transform: rotate(135deg);
+  }
+}

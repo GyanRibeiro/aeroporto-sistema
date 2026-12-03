@@ -3,6 +3,7 @@
  * Props:
  *  - id: id único do campo (obrigatório para acessibilidade)
  *  - label: rótulo exibido em Overline acima do campo
+ *  - hideLabel: esconde o rótulo visualmente (fica só para leitores de tela)
  *  - icon: ícone do lucide-react à esquerda (opcional)
  *  - helpText / error: mensagem abaixo do campo (error tem prioridade)
  *  - className: classe extra para o contêiner
@@ -10,9 +11,9 @@
  */
 import Field from './Field.jsx';
 
-export default function Input({ id, label, icon: Icon, helpText, error, className, ...rest }) {
+export default function Input({ id, label, hideLabel, icon: Icon, helpText, error, className, ...rest }) {
   return (
-    <Field id={id} label={label} helpText={helpText} error={error} className={className}>
+    <Field id={id} label={label} hideLabel={hideLabel} helpText={helpText} error={error} className={className}>
       {(describedBy) => (
         <div className={`field__wrapper${Icon ? ' field__wrapper--with-icon' : ''}`}>
           {Icon && <Icon className="field__icon" aria-hidden="true" />}
