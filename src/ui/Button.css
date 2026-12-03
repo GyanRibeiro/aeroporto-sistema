@@ -1,0 +1,157 @@
+/* Button (DESIGN.md 3.1). Seletores com duas classes para vencer os estilos
+   de elemento do styles.css legado enquanto ele existir (até a etapa 5). */
+.btn.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--button-height);
+  padding: 0 var(--space-5);
+  border: var(--border-width-strong) solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.btn.btn:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+.btn.btn:disabled {
+  opacity: var(--disabled-opacity);
+  cursor: not-allowed;
+}
+
+.btn__icon,
+.btn__spinner {
+  flex-shrink: 0;
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.btn__spinner {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  animation: btn-spin var(--duration-spin) linear infinite;
+}
+
+@keyframes btn-spin {
+  to { transform: rotate(360deg); }
+}
+
+.btn--full.btn--full {
+  width: 100%;
+}
+
+/* primary: laranja com texto navy (contraste AA) */
+.btn.btn--primary {
+  color: var(--color-navy-900);
+  background: var(--color-orange-500);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn.btn--primary:hover:not(:disabled) {
+  background: var(--color-orange-600);
+  box-shadow: var(--shadow-md);
+  transform: var(--hover-lift);
+}
+
+.btn.btn--primary:active:not(:disabled) {
+  background: var(--color-orange-600);
+  box-shadow: var(--shadow-sm);
+  transform: none;
+}
+
+.btn.btn--primary:disabled {
+  color: var(--color-navy-900);
+  background: var(--color-orange-500);
+}
+
+/* secondary: contorno navy */
+.btn.btn--secondary {
+  color: var(--color-navy-900);
+  background: transparent;
+  border-color: var(--color-navy-900);
+}
+
+.btn.btn--secondary:hover:not(:disabled) {
+  background: var(--color-navy-100);
+  box-shadow: var(--shadow-sm);
+  transform: var(--hover-lift);
+}
+
+.btn.btn--secondary:active:not(:disabled) {
+  background: var(--color-navy-100);
+  box-shadow: none;
+  transform: none;
+}
+
+.btn.btn--secondary:disabled {
+  color: var(--color-navy-900);
+  background: transparent;
+}
+
+/* secondary sobre fundo escuro ou foto */
+.btn.btn--secondary.btn--inverse {
+  color: var(--color-white);
+  border-color: var(--color-white);
+}
+
+.btn.btn--secondary.btn--inverse:hover:not(:disabled),
+.btn.btn--secondary.btn--inverse:active:not(:disabled) {
+  color: var(--color-white);
+  background: var(--color-white-hover);
+}
+
+/* ghost: link de ação */
+.btn.btn--ghost {
+  min-height: auto;
+  padding: var(--space-2) 0;
+  color: var(--color-navy-700);
+  background: transparent;
+  border-color: transparent;
+  border-radius: var(--radius-sm);
+}
+
+.btn.btn--ghost:hover:not(:disabled),
+.btn.btn--ghost:active:not(:disabled) {
+  color: var(--color-navy-700);
+  background: transparent;
+  text-decoration: underline;
+}
+
+.btn.btn--ghost:disabled {
+  color: var(--color-navy-700);
+  background: transparent;
+}
+
+/* icon: só ícone, para o cabeçalho navy (cor herdada) */
+.btn.btn--icon {
+  width: var(--pill-height);
+  min-height: var(--pill-height);
+  padding: 0;
+  color: inherit;
+  background: transparent;
+}
+
+.btn.btn--icon .btn__icon {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+}
+
+.btn.btn--icon:hover:not(:disabled),
+.btn.btn--icon:active:not(:disabled) {
+  color: inherit;
+  background: var(--color-white-hover);
+}
+
+.btn.btn--icon:disabled {
+  color: inherit;
+  background: transparent;
+}

@@ -1,0 +1,69 @@
+/* Alert (DESIGN.md 3.6) */
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+.alert__icon {
+  flex-shrink: 0;
+  width: var(--icon-md);
+  height: var(--icon-md);
+  margin-top: calc((var(--line-height-body) - var(--icon-md)) / 2);
+}
+
+.alert__message {
+  flex: 1;
+  margin: 0;
+}
+
+.alert--success {
+  color: var(--color-success-text);
+  background: var(--color-success-bg);
+}
+
+.alert--error {
+  color: var(--color-error-text);
+  background: var(--color-error-bg);
+}
+
+.alert--info {
+  color: var(--color-info-text);
+  background: var(--color-info-bg);
+}
+
+/* Botão fechar (duas classes vencem o styles.css legado até a etapa 5) */
+.alert__close.alert__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--line-height-body);
+  min-height: var(--line-height-body);
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.alert__close.alert__close:hover {
+  color: inherit;
+  background: var(--color-navy-hover);
+}
+
+.alert__close.alert__close:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+.alert__close svg {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+}

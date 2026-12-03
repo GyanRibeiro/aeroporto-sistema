@@ -24,6 +24,7 @@
   --color-white-80: rgba(255, 255, 255, 0.8);
   --color-white-hover: rgba(255, 255, 255, 0.12);
   --color-white-tab-hover: rgba(255, 255, 255, 0.08);
+  --color-navy-hover: rgba(11, 31, 75, 0.08);
 
   /* 2.3 Cores — semânticas (status de voo e feedback) */
   --color-success-text: #1F7A45;
@@ -114,6 +115,7 @@
     box-shadow var(--duration-fast) var(--easing-out),
     transform var(--duration-fast) var(--easing-out);
   --hover-lift: translateY(-1px);
+  --duration-spin: 800ms;
 
   /* 2.9 Iconografia */
   --icon-sm: 16px;

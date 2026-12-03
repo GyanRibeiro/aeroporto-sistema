@@ -1,0 +1,83 @@
+/* Tabs e TabPanel (DESIGN.md 3.8). Duas classes vencem o styles.css legado (até a etapa 5). */
+.tabs {
+  background: var(--color-navy-900);
+}
+
+.tabs__list {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs__list::-webkit-scrollbar {
+  display: none;
+}
+
+.tabs__tab.tabs__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+  min-height: var(--tabs-height);
+  margin: 0;
+  padding: 0 var(--space-5);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  color: var(--color-white-80);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.tabs__tab.tabs__tab:hover {
+  color: var(--color-white);
+  background: var(--color-white-tab-hover);
+}
+
+/* Contorno para dentro, para não ser cortado pela rolagem horizontal */
+.tabs__tab.tabs__tab:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: calc(-1 * var(--border-width-focus) - var(--focus-offset));
+}
+
+.tabs__tab.tabs__tab--active,
+.tabs__tab.tabs__tab--active:hover {
+  color: var(--color-navy-900);
+  background: var(--color-surface);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tabs__tab--active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--tab-indicator-height);
+  background: var(--color-orange-500);
+}
+
+.tabs__icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.tab-panel {
+  animation: tab-fade var(--duration-fast) var(--easing-out);
+}
+
+.tab-panel:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+@keyframes tab-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
