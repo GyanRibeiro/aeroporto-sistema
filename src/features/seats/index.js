@@ -24,4 +24,33 @@ module.exports = {
   buildSeatGrid,
 };
 
-// by:dev.rodrigo
+
+// by:dev.rodrigo PR #1
+
+//Input: passengers (array), flightCode (String)
+//Output: Set Containing occupied seat IDs for that flight
+function createOccupiedSet(passengers, flightCode) {
+  const occupied = new Set ();
+
+  for (const passenger of passengers) {
+    if (passenger.flightCode === flightCode && passenger.seat !== null) {
+      occupied.add (passenger.seat);
+    }
+}
+
+  return occupied;
+}
+
+//input: occupied (Set), seatId (String, e.g.e "12C")
+//output: (true if available, false if already occupied)
+function isSeatAvailable(occupied, seatId) {
+  return !occupied.has(seatId);
+} 
+
+module.exports = {
+  buildSeatGrid,
+  createOccupiedSet,
+  isSeatAvailable,
+};
+
+// by:dev.rodrigo PR #2
