@@ -1,0 +1,15 @@
+/* Estrutura comum das páginas (abas): conteúdo abaixo do hero. */
+.page__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-6);
+}
+
+/* Painel de voos: o primeiro card sobe 64px sobre o hero (DESIGN.md 4) */
+.page__content--overlap {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--hero-overlap));
+  padding-top: 0;
+}

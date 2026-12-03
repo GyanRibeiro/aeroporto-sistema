@@ -1,0 +1,37 @@
+/* Footer (DESIGN.md 4) */
+.site-footer {
+  margin-top: var(--space-8);
+  background: var(--color-surface-muted);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.site-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-5);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-caption);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+.site-footer__inner p {
+  margin: 0;
+}
+
+.site-footer__link {
+  color: var(--color-navy-700);
+  text-decoration: underline;
+}
+
+.site-footer__link:hover {
+  color: var(--color-navy-900);
+}
+
+.site-footer__link:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-sm);
+}

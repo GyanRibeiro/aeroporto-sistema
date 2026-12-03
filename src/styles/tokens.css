@@ -147,6 +147,7 @@
   --seat-size: 40px;
   --seat-aisle: 32px;
   --disabled-opacity: 0.45;
+  --toast-max-width: 360px;
 }
 
 /* Mobile (< 768px) */

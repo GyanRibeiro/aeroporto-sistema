@@ -1,0 +1,89 @@
+/* Header (DESIGN.md 4). Duas classes vencem o styles.css legado (até a etapa 5). */
+.site-header {
+  color: var(--color-white);
+  background: var(--color-navy-900);
+  border-bottom: var(--border-width) solid var(--color-navy-700);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--header-height);
+}
+
+.site-header__logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-logo);
+  line-height: var(--line-height-h2);
+}
+
+.site-header__logo-icon {
+  width: var(--icon-lg);
+  height: var(--icon-lg);
+  color: var(--color-orange-500);
+}
+
+.site-header__logo-ada {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-orange-500);
+}
+
+.site-header__logo-airport {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-white);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* "Fazer login": pill navy-700 com texto branco */
+.site-header__login.site-header__login {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--pill-height);
+  margin-inline: var(--space-2);
+  padding: 0 var(--space-5);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-white);
+  background: var(--color-navy-700);
+  border: 0;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.site-header__login.site-header__login:hover {
+  color: var(--color-white);
+  background: var(--color-navy-700);
+  box-shadow: inset 0 0 0 var(--border-width-strong) var(--color-white-80);
+  transform: var(--hover-lift);
+}
+
+.site-header__login.site-header__login:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: var(--focus-offset);
+}
+
+.site-header__login-icon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+@media (max-width: 767px) {
+  .site-header__desktop-only.site-header__desktop-only {
+    display: none;
+  }
+}

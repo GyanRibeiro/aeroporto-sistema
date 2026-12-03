@@ -1,0 +1,74 @@
+/* Hero (DESIGN.md 4). Duas classes no título vencem o styles.css legado (até a etapa 5). */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: var(--color-white);
+  background: var(--color-navy-900);
+}
+
+.hero--photo {
+  min-height: var(--hero-height);
+}
+
+.hero--band {
+  min-height: var(--hero-band-height);
+}
+
+.hero--overlap {
+  padding-bottom: var(--hero-overlap);
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Camada navy para garantir contraste do texto branco sobre a foto */
+.hero--photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--hero-overlay);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-block: var(--space-5);
+}
+
+.hero__title.hero__title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--font-size-display);
+  line-height: var(--line-height-display);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+}
+
+.hero--band .hero__title.hero__title {
+  font-size: var(--font-size-h1);
+  line-height: var(--line-height-h1);
+}
+
+.hero__subtitle {
+  margin: 0;
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-white-85);
+}
+
+@media (max-width: 767px) {
+  .hero__title.hero__title {
+    font-size: var(--font-size-h1);
+    line-height: var(--line-height-h1);
+  }
+}
